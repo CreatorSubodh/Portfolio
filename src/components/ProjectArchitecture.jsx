@@ -210,7 +210,7 @@ function getFileIcon(type, isKey) {
 }
 
 export default function ProjectArchitecture() {
-  const [isExpanded, setIsExpanded] = useState(true)
+  const [isExpanded, setIsExpanded] = useState(false)
   const [selectedFile, setSelectedFile] = useState('data_ingestion.py')
   const [openFolders, setOpenFolders] = useState({
     root: true,

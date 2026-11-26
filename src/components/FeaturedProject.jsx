@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   Github,
   ArrowUpRight,
@@ -10,6 +11,7 @@ import {
   CheckCircle2,
   Star,
   Sparkles,
+  ChevronDown,
 } from 'lucide-react'
 
 // 6 ML Pipeline Workflow stages
@@ -70,7 +72,7 @@ const WORKFLOW_STAGES = [
   },
 ]
 
-// Project Highlights — 8 items in 2-column grid
+// Project Highlights — 8 items
 const HIGHLIGHTS = [
   'Modular ML architecture',
   'Automated data ingestion',
@@ -96,13 +98,30 @@ const TECHNOLOGIES = [
 ]
 
 export default function FeaturedProject() {
+  // Responsive default states:
+  // - ML Workflow: Expanded on Desktop (>=768px), Collapsed on Mobile (<768px)
+  // - Project Highlights: Collapsed on Desktop (>=768px), Expanded on Mobile (<768px)
+  const [isWorkflowExpanded, setIsWorkflowExpanded] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return window.innerWidth >= 768
+    }
+    return true
+  })
+
+  const [isHighlightsExpanded, setIsHighlightsExpanded] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return window.innerWidth < 768
+    }
+    return false
+  })
+
   return (
     <article className="featured-project-card card" aria-labelledby="featured-project-title">
       {/* Background glow effects */}
       <div className="featured-project-glow" aria-hidden="true" />
       <div className="featured-project-glow-left" aria-hidden="true" />
 
-      {/* ── 1. FULL-WIDTH HEADER ── */}
+      {/* ── 1. COMPACT HEADER ── */}
       <div className="fp-header">
         <div className="fp-header__badges">
           <span className="badge badge--featured">
@@ -125,44 +144,57 @@ export default function FeaturedProject() {
         </p>
       </div>
 
-      {/* ── 2. PROJECT OVERVIEW & ML WORKFLOW (FULL WIDTH) ── */}
+      {/* ── 2. ML WORKFLOW (COLLAPSIBLE ACCORDION) ── */}
       <div className="fp-workflow-section">
-        <div className="fp-section-header">
+        <button
+          type="button"
+          className="fp-section-toggle-btn"
+          onClick={() => setIsWorkflowExpanded((prev) => !prev)}
+          aria-expanded={isWorkflowExpanded}
+          aria-controls="fp-workflow-content"
+          aria-label="Toggle End-to-End Machine Learning Workflow"
+        >
           <div className="fp-section-title-wrap">
-            <Sparkles size={16} className="fp-section-icon" />
+            <Sparkles size={15} className="fp-section-icon" />
             <h4 className="fp-section-title">End-to-End Machine Learning Workflow</h4>
+            <span className="fp-section-subtitle">6 Stages</span>
           </div>
-          <span className="fp-section-subtitle">6 Modular Pipeline Stages</span>
-        </div>
 
-        {/* 6 Stages Grid with sequence numbers and visual indicators */}
-        <div className="fp-workflow-grid">
-          {WORKFLOW_STAGES.map((stage) => {
-            const Icon = stage.icon
-            return (
-              <div
-                key={stage.id}
-                className="fp-stage-card"
-                style={{
-                  '--stage-color': stage.color,
-                  '--stage-glow': stage.glow,
-                }}
-              >
-                <div className="fp-stage-header">
-                  <span className="fp-stage-num">{stage.step}</span>
-                  <div className="fp-stage-icon-wrap">
-                    <Icon size={18} />
+          <div className={`fp-section-chevron ${isWorkflowExpanded ? 'fp-section-chevron--open' : ''}`}>
+            <ChevronDown size={18} />
+          </div>
+        </button>
+
+        {/* 6 Stages Grid (Visible when expanded) */}
+        {isWorkflowExpanded && (
+          <div id="fp-workflow-content" className="fp-workflow-grid">
+            {WORKFLOW_STAGES.map((stage) => {
+              const Icon = stage.icon
+              return (
+                <div
+                  key={stage.id}
+                  className="fp-stage-card"
+                  style={{
+                    '--stage-color': stage.color,
+                    '--stage-glow': stage.glow,
+                  }}
+                >
+                  <div className="fp-stage-header">
+                    <span className="fp-stage-num">{stage.step}</span>
+                    <div className="fp-stage-icon-wrap">
+                      <Icon size={16} />
+                    </div>
                   </div>
+
+                  <h5 className="fp-stage-title">{stage.title}</h5>
+                  <p className="fp-stage-desc">{stage.desc}</p>
                 </div>
+              )
+            })}
+          </div>
+        )}
 
-                <h5 className="fp-stage-title">{stage.title}</h5>
-                <p className="fp-stage-desc">{stage.desc}</p>
-              </div>
-            )
-          })}
-        </div>
-
-        {/* Single Prominent Button Pair (Placed once after workflow) */}
+        {/* Action Buttons: Always visible and accessible */}
         <div className="featured-actions">
           <a
             href="https://github.com/CreatorSubodh/mlproject"
@@ -171,7 +203,7 @@ export default function FeaturedProject() {
             className="btn btn-ghost featured-btn featured-btn--github"
             aria-label="GitHub Repository for Student Performance Prediction (opens in new tab)"
           >
-            <Github size={16} />
+            <Github size={15} />
             <span>GitHub Repository</span>
           </a>
 
@@ -182,31 +214,48 @@ export default function FeaturedProject() {
             className="btn btn-primary featured-btn featured-btn--demo"
             aria-label="Live Demo on Render for Student Performance Prediction (opens in new tab)"
           >
-            <ArrowUpRight size={16} />
+            <ArrowUpRight size={15} />
             <span>Live Demo on Render ↗</span>
           </a>
         </div>
       </div>
 
-      {/* ── 3. PROJECT HIGHLIGHTS (2-COLUMN GRID) ── */}
+      {/* ── 3. PROJECT HIGHLIGHTS (COLLAPSIBLE ACCORDION) ── */}
       <div className="fp-highlights">
-        <div className="fp-section-header">
-          <h4 className="fp-section-title">Project Highlights</h4>
-        </div>
+        <button
+          type="button"
+          className="fp-section-toggle-btn fp-section-toggle-btn--highlights"
+          onClick={() => setIsHighlightsExpanded((prev) => !prev)}
+          aria-expanded={isHighlightsExpanded}
+          aria-controls="fp-highlights-content"
+          aria-label="Toggle Project Highlights"
+        >
+          <div className="fp-section-title-wrap">
+            <h4 className="fp-section-title">Project Highlights</h4>
+            <span className="fp-section-subtitle">8 Key Points</span>
+          </div>
 
-        <div className="fp-highlights-grid">
-          {HIGHLIGHTS.map((item) => (
-            <div key={item} className="fp-highlight-item">
-              <CheckCircle2 size={16} className="fp-highlight-check" />
-              <span>{item}</span>
-            </div>
-          ))}
-        </div>
+          <div className={`fp-section-chevron ${isHighlightsExpanded ? 'fp-section-chevron--open' : ''}`}>
+            <ChevronDown size={18} />
+          </div>
+        </button>
+
+        {/* Highlights Grid (Visible when expanded) */}
+        {isHighlightsExpanded && (
+          <div id="fp-highlights-content" className="fp-highlights-grid">
+            {HIGHLIGHTS.map((item) => (
+              <div key={item} className="fp-highlight-item">
+                <CheckCircle2 size={15} className="fp-highlight-check" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* ── 4. TECHNOLOGY STACK ── */}
+      {/* ── 4. TECHNOLOGY STACK (ALWAYS VISIBLE OUTSIDE ACCORDIONS) ── */}
       <div className="fp-techstack">
-        <div className="fp-section-header">
+        <div className="fp-techstack-header">
           <h4 className="fp-section-title">Technology Stack</h4>
         </div>
 
