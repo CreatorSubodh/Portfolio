@@ -1,10 +1,10 @@
-/* ---- ML Algorithms ---- */
+/* ---- ML Algorithms & Techniques ---- */
 
 /* Filter bar */
 .ml-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.55rem;
   justify-content: center;
   margin-bottom: 2.5rem;
 }
@@ -12,71 +12,108 @@
 .ml-filter-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.5rem 1rem;
-  font-size: 0.82rem;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  font-size: 0.8rem;
   font-weight: 600;
   font-family: var(--font-sans);
-  background: transparent;
+  background: rgba(13, 21, 38, 0.6);
   border: 1.5px solid var(--border);
   border-radius: 50px;
   color: var(--text-secondary);
   cursor: pointer;
   transition: all var(--transition-base);
 }
+
 .ml-filter-btn:hover {
   border-color: var(--border-hover);
   color: var(--text-primary);
-  background: rgba(255,255,255,0.04);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-1px);
 }
+
 .ml-filter-btn--active {
   background: var(--gradient-accent);
   border-color: transparent;
   color: #fff;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.3);
 }
 
 .ml-filter-count {
-  background: rgba(255,255,255,0.2);
+  background: rgba(255, 255, 255, 0.2);
   border-radius: 50px;
-  font-size: 0.7rem;
-  padding: 0.05rem 0.4rem;
+  font-size: 0.68rem;
+  padding: 0.05rem 0.42rem;
   font-weight: 700;
+  font-family: var(--font-mono);
 }
+
 .ml-filter-btn:not(.ml-filter-btn--active) .ml-filter-count {
-  background: rgba(255,255,255,0.06);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--text-muted);
 }
 
 /* Grid */
 .algo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1rem;
   margin-bottom: 2rem;
 }
 
 .algo-grid__item {
   animation: algoFadeIn 0.35s ease both;
+  display: flex;
 }
 
 @keyframes algoFadeIn {
-  from { opacity: 0; transform: scale(0.95) translateY(8px); }
-  to   { opacity: 1; transform: scale(1)   translateY(0); }
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 /* Algo card */
 .algo-card {
-  padding: 1.25rem;
+  width: 100%;
+  padding: 1.15rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  justify-content: space-between;
+  gap: 0.85rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.algo-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-hover);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.12);
+}
+
+.algo-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .algo-card__name {
-  font-size: 0.9rem;
+  font-size: 0.925rem;
   font-weight: 700;
   color: var(--text-primary);
-  line-height: 1.3;
+  line-height: 1.35;
+}
+
+.algo-card__desc {
+  font-size: 0.775rem;
+  color: var(--text-muted);
+  line-height: 1.45;
 }
 
 .algo-card__tags {
@@ -98,6 +135,51 @@
   transition: opacity var(--transition-fast);
 }
 
+/* Evaluation Section Separator */
+.algo-eval-section {
+  margin: 2.25rem 0 1.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(99, 179, 237, 0.14);
+}
+
+.algo-eval-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.algo-eval-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.algo-eval-icon {
+  color: #f43f5e;
+}
+
+.algo-eval-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.algo-eval-badge {
+  font-size: 0.725rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #f43f5e;
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.22);
+  padding: 0.25rem 0.65rem;
+  border-radius: 50px;
+}
+
 /* Empty / note */
 .ml-empty {
   text-align: center;
@@ -105,17 +187,23 @@
   font-size: 0.9rem;
   padding: 2rem 0;
 }
+
 .ml-note {
   text-align: center;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   font-style: italic;
-  max-width: 500px;
-  margin: 0 auto;
+  max-width: 540px;
+  margin: 1.5rem auto 0;
 }
 
 @media (max-width: 480px) {
   .algo-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
+  }
+
+  .ml-filter-btn {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.75rem;
   }
 }

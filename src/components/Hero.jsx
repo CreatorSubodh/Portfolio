@@ -51,7 +51,7 @@ function MLVisualization() {
       {/* Floating stat card */}
       <div className="viz-stat viz-stat--b">
         <Database size={14} />
-        <span>10k+ rows</span>
+        <span>End-to-End ML &amp; DL</span>
       </div>
     </div>
   )
@@ -127,8 +127,8 @@ export default function Hero() {
           {/* Quick stats */}
           <div className="hero__stats">
             {[
-              { value: '10+', label: 'ML Algorithms' },
-              { value: '2+', label: 'Projects' },
+              { value: '15+', label: 'ML Algorithms & Techniques' },
+              { value: '6+', label: 'Projects' },
               { value: '∞', label: 'Learning' },
             ].map(({ value, label }) => (
               <div key={label} className="hero__stat">
