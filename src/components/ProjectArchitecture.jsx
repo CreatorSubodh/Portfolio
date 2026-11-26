@@ -379,19 +379,23 @@ export default function ProjectArchitecture() {
                         }
                       }}
                     >
+                      {/* Row 1: Icon + Filename on left, Category Badge on right */}
                       <div className="module-card__header">
                         <div className="module-card__title-group">
-                          <div
+                          <span
                             className="module-card__icon"
                             style={{ color: info.color }}
+                            aria-hidden="true"
                           >
-                            <Icon size={16} />
-                          </div>
+                            <Icon size={18} />
+                          </span>
                           <span className="module-card__filename">{info.name}</span>
                         </div>
                         <span className="module-card__badge">{info.badge}</span>
                       </div>
-                      <p className="module-card__summary">{info.summary}</p>
+
+                      {/* Row 2: Full Component Description */}
+                      <p className="module-card__desc">{info.summary}</p>
                     </div>
                   )
                 })}
