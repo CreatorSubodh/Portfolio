@@ -98,22 +98,9 @@ const TECHNOLOGIES = [
 ]
 
 export default function FeaturedProject() {
-  // Responsive default states:
-  // - ML Workflow: Expanded on Desktop (>=768px), Collapsed on Mobile (<768px)
-  // - Project Highlights: Collapsed on Desktop (>=768px), Expanded on Mobile (<768px)
-  const [isWorkflowExpanded, setIsWorkflowExpanded] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return window.innerWidth >= 768
-    }
-    return true
-  })
-
-  const [isHighlightsExpanded, setIsHighlightsExpanded] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return window.innerWidth < 768
-    }
-    return false
-  })
+  // Universal default states: All accordions collapsed by default on all devices
+  const [isWorkflowExpanded, setIsWorkflowExpanded] = useState(false)
+  const [isHighlightsExpanded, setIsHighlightsExpanded] = useState(false)
 
   return (
     <article className="featured-project-card card" aria-labelledby="featured-project-title">
@@ -121,7 +108,7 @@ export default function FeaturedProject() {
       <div className="featured-project-glow" aria-hidden="true" />
       <div className="featured-project-glow-left" aria-hidden="true" />
 
-      {/* ── 1. COMPACT HEADER ── */}
+      {/* ── 1. COMPACT HEADER WITH PROMINENT ACTION BUTTONS ── */}
       <div className="fp-header">
         <div className="fp-header__badges">
           <span className="badge badge--featured">
@@ -142,9 +129,34 @@ export default function FeaturedProject() {
           mathematics score based on demographic information, parental education, lunch type,
           test preparation status, and previous reading and writing scores.
         </p>
+
+        {/* Primary Action Buttons: Always visible, prominent & accessible */}
+        <div className="featured-actions">
+          <a
+            href="https://github.com/CreatorSubodh/mlproject"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-ghost featured-btn featured-btn--github"
+            aria-label="GitHub Repository for Student Performance Prediction (opens in new tab)"
+          >
+            <Github size={15} />
+            <span>GitHub Repository</span>
+          </a>
+
+          <a
+            href="https://mlproject-whnx.onrender.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary featured-btn featured-btn--demo"
+            aria-label="Live Demo on Render for Student Performance Prediction (opens in new tab)"
+          >
+            <ArrowUpRight size={15} />
+            <span>Live Demo on Render ↗</span>
+          </a>
+        </div>
       </div>
 
-      {/* ── 2. ML WORKFLOW (COLLAPSIBLE ACCORDION) ── */}
+      {/* ── 2. ML WORKFLOW (COLLAPSIBLE ACCORDION — COLLAPSED BY DEFAULT) ── */}
       <div className="fp-workflow-section">
         <button
           type="button"
@@ -193,31 +205,6 @@ export default function FeaturedProject() {
             })}
           </div>
         )}
-
-        {/* Action Buttons: Always visible and accessible */}
-        <div className="featured-actions">
-          <a
-            href="https://github.com/CreatorSubodh/mlproject"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-ghost featured-btn featured-btn--github"
-            aria-label="GitHub Repository for Student Performance Prediction (opens in new tab)"
-          >
-            <Github size={15} />
-            <span>GitHub Repository</span>
-          </a>
-
-          <a
-            href="https://mlproject-whnx.onrender.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary featured-btn featured-btn--demo"
-            aria-label="Live Demo on Render for Student Performance Prediction (opens in new tab)"
-          >
-            <ArrowUpRight size={15} />
-            <span>Live Demo on Render ↗</span>
-          </a>
-        </div>
       </div>
 
       {/* ── 3. PROJECT HIGHLIGHTS (COLLAPSIBLE ACCORDION) ── */}
